@@ -4,7 +4,7 @@
 > 爱好者二次创作 · **仅供个人学习与桌面美化 · 禁止商用**
 
 **在线试玩**：<https://arisu00325.github.io/gemini-neko-wallpaper/wallpaper/>  
-**工程 / 视频下载**：<https://github.com/Arisu00325/gemini-neko-wallpaper/releases/tag/v1.0.0>  
+**工程 / 视频下载**：<https://github.com/Arisu00325/gemini-neko-wallpaper/releases/tag/v1.1.0>  
 **仓库**：<https://github.com/Arisu00325/gemini-neko-wallpaper>
 
 ![preview](wallpaper/preview.gif)
