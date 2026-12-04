@@ -274,6 +274,11 @@ input[type=file]{display:none}
       <div class="row-l"><span>音量</span><b id="rng-volume-val">80%</b></div>
       <input type="range" id="rng-volume" min="0" max="100" step="1" value="80">
     </div>
+    <div class="row">
+      <div class="row-l"><span>响应灵敏度</span><b id="rng-sensitivity-val">×1.00</b></div>
+      <input type="range" id="rng-sensitivity" min="25" max="300" step="5" value="100">
+    </div>
+    <label class="sw"><span>自动增益 AGC（小音量也律动）</span><input type="checkbox" id="tgl-agc" checked><span class="track"></span></label>
   </div>
 
   <div class="grp">

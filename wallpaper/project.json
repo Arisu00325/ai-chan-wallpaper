@@ -1,6 +1,6 @@
 {
   "contentrating": "Everyone",
-  "description": "GEMINI // NEKO — 构成主义梦幻音频响应动态壁纸（纯 Canvas 渲染，分辨率自适应铺满任意比例桌面）。\n\n✦ 实时响应系统播放的声音：低频冲击 / 56 段频谱 / 果冻气泡 / 星尘 sweep\n✦ 鼠标视差、呼吸缩放、机械星环、蓝图网格、瑞士排版 HUD\n✦ 5 套主题配色 + 底图色相 / 饱和调节，17 项实时参数（WE 属性侧栏调节，桌面无悬浮 UI）\n✦ 三档渲染质量 + 帧率上限，针对 Wallpaper Engine 内嵌渲染器做过 GPU 负载加固（无 backdrop-filter）\n✦ 支持拖入 / 属性指定自定义音频与底图；内置音乐盒演示律动；不附带任何版权音乐\n\n素材来源：网页端 Gemini(hydrogen) 生成 HTML；底图由 GPT 绘制；角色立绘来自哔哩哔哩 @zipzipipipe；风格参考 B站 高锰酸猫【PROJECT ARGON】GEMINI 动态壁纸 (BV1NhkzzCECh)。\n\n本项目为爱好者二创，仅供个人学习与桌面美化，禁止商用。素材版权归原作者所有。",
+  "description": "GEMINI // NEKO — 构成主义梦幻音频响应动态壁纸（纯 Canvas 渲染，分辨率自适应铺满任意比例桌面）。\n\n✦ 实时响应系统播放的声音：低频冲击 / 56 段频谱 / 果冻气泡 / 星尘 sweep\n✦ 鼠标视差、呼吸缩放、机械星环、蓝图网格、瑞士排版 HUD\n✦ 5 套主题配色 + 底图色相 / 饱和调节，17 项实时参数（WE 属性侧栏调节，桌面无悬浮 UI）\n✦ 自动增益 AGC + 响应灵敏度：系统 / 播放器小音量下依旧全幅律动，听感音量与视觉强度解耦\n✦ 三档渲染质量 + 帧率上限，针对 Wallpaper Engine 内嵌渲染器做过 GPU 负载加固（无 backdrop-filter）\n✦ 支持拖入 / 属性指定自定义音频与底图；内置音乐盒演示律动；不附带任何版权音乐\n\n素材来源：网页端 Gemini(hydrogen) 生成 HTML；底图由 GPT 绘制；角色立绘来自哔哩哔哩 @zipzipipipe；风格参考 B站 高锰酸猫【PROJECT ARGON】GEMINI 动态壁纸 (BV1NhkzzCECh)。\n\n本项目为爱好者二创，仅供个人学习与桌面美化，禁止商用。素材版权归原作者所有。",
   "file": "index.html",
   "general": {
     "supportsaudioprocessing": true,
@@ -235,6 +235,21 @@
             "value": "low"
           }
         ]
+      },
+      "sensitivity": {
+        "order": 23,
+        "text": "响应灵敏度（×0.25–3）",
+        "type": "slider",
+        "value": 100,
+        "min": 25,
+        "max": 300,
+        "step": 5
+      },
+      "agc": {
+        "order": 24,
+        "text": "自动增益 AGC（小音量也律动）",
+        "type": "bool",
+        "value": true
       }
     }
   },
@@ -247,6 +262,6 @@
   ],
   "title": "GEMINI // NEKO · 梦幻音频响应动态壁纸 2K",
   "type": "web",
-  "version": 4,
+  "version": 5,
   "visibility": "public"
 }

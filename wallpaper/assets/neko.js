@@ -38,7 +38,9 @@
     astrolabe: true,
     notes: true,
     grain: true,
-    quality: "high"
+    quality: "high",
+    sensitivity: 1,
+    agc: true
   };
   const params = Object.assign({}, DEFAULTS);
   const panelOpen = () => FILL && !document.body.classList.contains("dock-hidden");
@@ -46,7 +48,8 @@
   const MAX_STARDUST = 220, MAX_BUBBLES = 40;
   const RANGES = {
     volume: [0, 1], intensity: [0, 2], parallax: [0, 2], stardust: [0, MAX_STARDUST],
-    bubbles: [0, MAX_BUBBLES], glow: [0, 2], breath: [0, 2], hue: [-180, 180], saturation: [0, 2]
+    bubbles: [0, MAX_BUBBLES], glow: [0, 2], breath: [0, 2], hue: [-180, 180], saturation: [0, 2],
+    sensitivity: [0.25, 3]
   };
 
   // old CEF builds lack roundRect; polyfill so the spectrum never throws per-frame
@@ -399,8 +402,10 @@
   /* ---------- audio band state ---------- */
   const audioState = {
     bass: 0, mid: 0, high: 0, energy: 0, bassBeatImpulse: 0, prevBass: 0,
-    spectrumBars: new Float32Array(56), isLiveAudio: false
+    spectrumBars: new Float32Array(56), isLiveAudio: false, gain: 1
   };
+  // listening-volume-independent response: slow-decaying peak reference + gain
+  let agcLevel = 0;
 
   function updateAudioBands(timeSec, dt) {
     let data = null, usingLive = false;
@@ -428,19 +433,29 @@
         for (let i = s; i <= e; i++) sum += data[i];
         return sum / ((e - s + 1) * 255);
       };
-      rawBass = Math.min(1, avgRange(bassStart, bassEnd) * 1.45);
-      rawMid = Math.min(1, avgRange(midStart, midEnd) * 1.65);
-      rawHigh = Math.min(1, avgRange(highStart, highEnd) * 2.1);
+      const b0 = avgRange(bassStart, bassEnd) * 1.45;
+      const m0 = avgRange(midStart, midEnd) * 1.65;
+      const h0 = avgRange(highStart, highEnd) * 2.1;
+      const level = Math.max(b0, m0 * 0.9, h0 * 0.8);
+      agcLevel = Math.max(level, agcLevel * Math.pow(0.995, dt * 60));
+      const gain = params.agc ? Math.min(6, 0.62 / Math.max(0.02, agcLevel)) : 1;
+      const g = gain * params.sensitivity;
+      audioState.gain = g;
+      rawBass = Math.min(1, b0 * g);
+      rawMid = Math.min(1, m0 * g);
+      rawHigh = Math.min(1, h0 * g);
       const nBars = audioState.spectrumBars.length;
       for (let i = 0; i < nBars; i++) {
         const frac = i / (nBars - 1);
         const hz = 45 * Math.pow(200, frac);
         const idx = Math.min(data.length - 1, Math.max(0, Math.round(hz / binHz)));
-        const val = data[idx] / 255;
+        const val = Math.min(1, (data[idx] / 255) * g);
         const prev = audioState.spectrumBars[i];
         audioState.spectrumBars[i] = val > prev ? prev + (val - prev) * 0.55 : prev + (val - prev) * 0.18;
       }
     } else {
+      agcLevel *= Math.pow(0.995, dt * 60);
+      audioState.gain = 1;
       const t = (((timeSec % period) + period) % period) / period;
       const tau = Math.PI * 2;
       rawBass = 0.14 + 0.10 * (0.5 + 0.5 * Math.sin(tau * 2 * t));
@@ -811,7 +826,9 @@
     ctx.shadowBlur = S(8) * SH();
     ctx.fillText(`PHASE ${p.toFixed(2)} // ${deg}° // ${fps}FPS`, X(252), Y(109));
 
-    const modeText = audioState.isLiveAudio ? "LIVE AUDIO REACTIVE" : `${params.loop}S IDLE BREATH`;
+    const modeText = audioState.isLiveAudio
+      ? "LIVE AUDIO REACTIVE" + (params.agc ? ` // AGC x${audioState.gain.toFixed(1)}` : "")
+      : `${params.loop}S IDLE BREATH`;
     ctx.fillStyle = audioState.isLiveAudio ? "#9effdc" : T.mag;
     ctx.beginPath(); ctx.arc(X(260), Y(150), S(6 + surge * 2), 0, Math.PI * 2); ctx.fill();
     ctx.font = `700 ${S(16)}px "JetBrains Mono", Consolas, monospace`;
@@ -1163,7 +1180,8 @@
       "rng-volume": params.volume * 100, "rng-intensity": params.intensity * 100,
       "rng-parallax": params.parallax * 100, "rng-stardust": params.stardust,
       "rng-bubbles": params.bubbles, "rng-glow": params.glow * 100,
-      "rng-breath": params.breath * 100, "rng-hue": params.hue, "rng-saturation": params.saturation * 100
+      "rng-breath": params.breath * 100, "rng-hue": params.hue, "rng-saturation": params.saturation * 100,
+      "rng-sensitivity": params.sensitivity * 100
     };
     for (const id in map) {
       const el = $(id);
@@ -1171,12 +1189,13 @@
       const out = $(id + "-val");
       if (out) out.textContent = formatVal(id, map[id]);
     }
-    const toggles = { "tgl-hud": params.hud, "tgl-grid": params.grid, "tgl-astrolabe": params.astrolabe, "tgl-notes": params.notes, "tgl-grain": params.grain };
+    const toggles = { "tgl-hud": params.hud, "tgl-grid": params.grid, "tgl-astrolabe": params.astrolabe, "tgl-notes": params.notes, "tgl-grain": params.grain, "tgl-agc": params.agc };
     for (const id in toggles) { const el = $(id); if (el) el.checked = toggles[id]; }
     document.documentElement.dataset.theme = params.theme;
   }
   function formatVal(id, v) {
     if (id === "rng-hue") return Math.round(v) + "°";
+    if (id === "rng-sensitivity") return "×" + (v / 100).toFixed(2);
     if (id === "rng-stardust" || id === "rng-bubbles") return String(Math.round(v));
     return Math.round(v) + "%";
   }
@@ -1284,7 +1303,8 @@
       ["rng-glow", "glow", (v) => v / 100],
       ["rng-breath", "breath", (v) => v / 100],
       ["rng-hue", "hue", (v) => Math.round(v)],
-      ["rng-saturation", "saturation", (v) => v / 100]
+      ["rng-saturation", "saturation", (v) => v / 100],
+      ["rng-sensitivity", "sensitivity", (v) => v / 100]
     ];
     sliders.forEach(([id, key, conv]) => {
       on(id, "input", (e) => {
@@ -1295,7 +1315,7 @@
         if (out) out.textContent = formatVal(id, +e.target.value);
       });
     });
-    [["tgl-hud", "hud"], ["tgl-grid", "grid"], ["tgl-astrolabe", "astrolabe"], ["tgl-notes", "notes"], ["tgl-grain", "grain"]]
+    [["tgl-hud", "hud"], ["tgl-grid", "grid"], ["tgl-astrolabe", "astrolabe"], ["tgl-notes", "notes"], ["tgl-grain", "grain"], ["tgl-agc", "agc"]]
       .forEach(([id, key]) => on(id, "change", (e) => { params[key] = e.target.checked; }));
     on("btn-image", "click", () => $("image-file-input").click());
     on("btn-audio", "click", () => $("audio-file-input").click());
@@ -1344,14 +1364,14 @@
             document.documentElement.style.setProperty("--we-scheme", `rgb(${c.map((x) => Math.round(x * 255)).join(",")})`);
           }
         }
-        const bools = { showpanel: null, hud: "hud", grid: "grid", astrolabe: "astrolabe", notes: "notes", grain: "grain" };
+        const bools = { showpanel: null, hud: "hud", grid: "grid", astrolabe: "astrolabe", notes: "notes", grain: "grain", agc: "agc" };
         for (const k in bools) {
           const val = get(k);
           if (val === undefined) continue;
           if (k === "showpanel") setDockVisible(!!val);
           else params[bools[k]] = !!val;
         }
-        const nums = { volume: ["volume", 0.01], intensity: ["intensity", 0.01], parallax: ["parallax", 0.01], stardust: ["stardust", 1], bubbles: ["bubbles", 1], glow: ["glow", 0.01], breath: ["breath", 0.01], hue: ["hue", 1], saturation: ["saturation", 0.01] };
+        const nums = { volume: ["volume", 0.01], intensity: ["intensity", 0.01], parallax: ["parallax", 0.01], stardust: ["stardust", 1], bubbles: ["bubbles", 1], glow: ["glow", 0.01], breath: ["breath", 0.01], hue: ["hue", 1], saturation: ["saturation", 0.01], sensitivity: ["sensitivity", 0.01] };
         for (const k in nums) {
           const val = get(k);
           if (val === undefined || !Number.isFinite(+val)) continue;
@@ -1424,6 +1444,8 @@
     se("audioSource", "音频源", [["demo", "音乐盒演示"], ["bgm", "内置BGM·若存在"], ["file", "自定义文件"], ["idle", "静音呼吸"]]);
     bt(params.playing ? "⏸ 暂停" : "▶ 播放", "play", true);
     sl("volume", "音量", 0, 1, 0.01, pct);
+    sl("sensitivity", "响应灵敏度", 0.25, 3, 0.05, (v) => "×" + v.toFixed(2));
+    tg("agc", "自动增益 AGC");
     g("MOTION · 律动");
     sl("intensity", "律动强度", 0, 2, 0.01, pct);
     sl("parallax", "鼠标视差", 0, 2, 0.01, pct);
