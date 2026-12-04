@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GEMINI // NEKO — 构成主义梦幻音频响应动态壁纸</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2c1.6 9.4 8.6 16.4 18 18-9.4 1.6-16.4 8.6-18 18-1.6-9.4-8.6-16.4-18-18C11.4 18.4 18.4 11.4 20 2z' fill='%23ff9ed2'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Nunito;src:url(assets/fonts/Nunito-var.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+@font-face{font-family:Quicksand;src:url(assets/fonts/Quicksand-var.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(assets/fonts/JetBrainsMono-var.woff2) format("woff2");font-weight:100 800;font-display:swap}
+
+:root{
+  --stage-scale:1;
+  --acc:#8ce8ff; --acc2:#ff9ed2; --acc3:#c7b2ff;
+  --bg0:#0b0620; --bg1:#160e33; --bg2:#1e1443;
+  --line:rgba(199,178,255,.22);
+  --txt:#f4eeff; --txt2:#b9a8e0; --txt3:#8d7cb8;
+  --dock-w:346px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden}
+body{
+  display:flex;
+  background:
+    radial-gradient(1200px 700px at 12% -10%, rgba(140,232,255,.10), transparent 60%),
+    radial-gradient(1000px 800px at 96% 108%, rgba(255,158,210,.12), transparent 62%),
+    linear-gradient(160deg,var(--bg1),var(--bg0) 70%);
+  font-family:Quicksand,Nunito,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  color:var(--txt);
+  -webkit-font-smoothing:antialiased;
+}
+#app-main{position:relative;flex:1;min-width:0;height:100%}
+#app-main::before{
+  content:"";position:absolute;inset:-6%;
+  background:url(assets/bg.jpg) center/cover no-repeat;
+  filter:blur(46px) saturate(1.25) brightness(.42);
+  transform:scale(1.08);pointer-events:none;
+}
+#app-main::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 50%, transparent 40%, rgba(9,5,24,.62) 100%);
+}
+.viewport-wrapper{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;z-index:1}
+.stage{
+  position:relative;width:2560px;height:1440px;flex-shrink:0;
+  transform:scale(var(--stage-scale));transform-origin:center center;overflow:hidden;
+  box-shadow:0 30px 120px rgba(8,4,24,.75),0 0 0 1px rgba(199,178,255,.18);
+  background:#1a1133;
+}
+#wallpaper-canvas{position:absolute;inset:0;width:2560px;height:1440px;display:block}
+
+/* ============ control dock ============ */
+#dock{
+  position:relative;z-index:5;
+  width:var(--dock-w);flex-shrink:0;height:100%;overflow-y:auto;overflow-x:hidden;
+  /* CEF-safe: no backdrop-filter over the live canvas (GPU-process crasher in Wallpaper Engine) */
+  background:
+    radial-gradient(130% 46% at 100% 0%, rgba(140,232,255,.10), transparent 62%),
+    radial-gradient(120% 40% at 0% 100%, rgba(255,158,210,.08), transparent 60%),
+    linear-gradient(180deg,rgba(30,20,67,.97),rgba(13,8,34,.99));
+  border-left:1px solid var(--line);
+  box-shadow:inset 1px 0 0 rgba(255,255,255,.06);
+  padding:20px 18px 26px;
+  scrollbar-width:thin;scrollbar-color:var(--acc3) rgba(255,255,255,.05);
+}
+#dock::-webkit-scrollbar{width:9px}
+#dock::-webkit-scrollbar-track{background:rgba(255,255,255,.04);border-radius:9px}
+#dock::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--acc),var(--acc2));border-radius:9px;border:2px solid rgba(15,9,38,.9)}
+#dock::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--acc2),var(--acc3))}
+body.dock-hidden #dock{display:none}
+
+.dock-head{display:flex;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.dock-mark{width:40px;height:40px;flex-shrink:0;filter:drop-shadow(0 0 10px rgba(140,232,255,.55))}
+.dock-title{font-family:Nunito,sans-serif;font-weight:900;font-size:19px;letter-spacing:.06em;line-height:1.1;
+  background:linear-gradient(100deg,#fff,#f9e4ff 45%,var(--acc3) 78%,var(--acc));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.dock-sub{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.14em;color:var(--txt3);margin-top:3px}
+
+.grp{margin-bottom:18px}
+.grp-t{display:flex;align-items:center;gap:8px;font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:700;
+  letter-spacing:.2em;color:var(--acc);margin-bottom:10px;text-transform:uppercase}
+.grp-t::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.grp-t i{font-style:normal;color:var(--txt3);letter-spacing:.08em}
+
+.row{margin-bottom:11px}
+.row-l{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;font-weight:700;color:var(--txt2);margin-bottom:5px}
+.row-l b{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;color:var(--acc);letter-spacing:.04em}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;width:100%;height:20px;background:transparent;cursor:pointer;display:block;
+}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:5px;
+  background:linear-gradient(90deg,var(--acc2),var(--acc3) 55%,var(--acc));opacity:.85}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;margin-top:-5px;
+  background:#fff;border:2px solid var(--acc);box-shadow:0 0 0 3px rgba(140,232,255,.18),0 2px 8px rgba(0,0,0,.5);transition:transform .12s}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.18)}
+input[type=range]::-moz-range-track{height:5px;border-radius:5px;background:linear-gradient(90deg,var(--acc2),var(--acc3) 55%,var(--acc))}
+input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:#fff;border:2px solid var(--acc)}
+
+select{
+  width:100%;appearance:none;-webkit-appearance:none;
+  background:rgba(255,255,255,.06) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M0 0l5 6 5-6z' fill='%238ce8ff'/></svg>") no-repeat right 10px center;
+  border:1px solid var(--line);border-radius:9px;color:var(--txt);
+  font-family:inherit;font-size:12.5px;font-weight:700;padding:8px 28px 8px 11px;cursor:pointer;
+}
+select:hover{border-color:var(--acc)}
+select option{background:#1e1443;color:#f4eeff}
+
+.btn{
+  appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--txt);
+  font-family:inherit;font-size:12.5px;font-weight:700;padding:9px 12px;border-radius:10px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;
+  transition:background .16s,border-color .16s,transform .12s;
+}
+.btn:hover{background:rgba(255,214,245,.16);border-color:var(--acc2);transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn.primary{background:linear-gradient(135deg,rgba(255,168,224,.4),rgba(176,152,255,.4));border-color:rgba(255,230,250,.5)}
+.btn.primary:hover{background:linear-gradient(135deg,rgba(255,168,224,.6),rgba(140,232,255,.5))}
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn-row.three{grid-template-columns:1fr 1fr 1fr}
+
+.sw{display:flex;align-items:center;justify-content:space-between;padding:6px 0;font-size:12.5px;font-weight:700;color:var(--txt2);cursor:pointer}
+.sw input{position:absolute;opacity:0;pointer-events:none}
+.sw .track{width:36px;height:19px;border-radius:19px;background:rgba(255,255,255,.12);border:1px solid var(--line);position:relative;transition:background .18s;flex-shrink:0}
+.sw .track::after{content:"";position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;background:var(--txt3);transition:transform .18s,background .18s}
+.sw input:checked + .track{background:linear-gradient(90deg,var(--acc2),var(--acc));border-color:transparent}
+.sw input:checked + .track::after{transform:translateX(17px);background:#fff}
+.sw:hover .track{border-color:var(--acc)}
+
+.dock-foot{margin-top:6px;padding-top:14px;border-top:1px solid var(--line);font-size:11px;color:var(--txt3);line-height:1.7}
+.dock-foot kbd{font-family:"JetBrains Mono",monospace;font-size:10px;background:rgba(255,255,255,.09);border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--acc)}
+
+/* ============ minibar / overlays ============ */
+#minibar{
+  position:fixed;top:16px;right:16px;z-index:40;display:none;align-items:center;gap:7px;
+  padding:7px 10px;border-radius:999px;
+  background:linear-gradient(135deg,rgba(34,22,66,.94),rgba(18,11,40,.94));
+  border:1px solid rgba(255,255,255,.25);box-shadow:0 10px 30px rgba(10,4,28,.4);
+}
+#minibar.show{display:flex}
+#minibar .btn{width:auto;padding:6px 12px;border-radius:999px;font-size:12px}
+/* WE: the on-desktop control region is drawn INSIDE the canvas (single raster surface).
+   No second composited DOM layer exists in CEF, so showing controls cannot crash it. */
+body.we-mode #dock{display:none!important}
+body.we-mode #minibar{display:none!important}
+body.we-mode #credits{display:none!important}
+body.we-mode .toast{display:none!important}
+body.we-mode .drop-overlay{display:none!important}
+body.we-mode #app-main{width:100%}
+body.we-mode .stage{width:100%;height:100%;transform:none;box-shadow:none}
+body.we-mode #wallpaper-canvas{width:100%;height:100%}
+body.we-mode #app-main::before,body.we-mode #app-main::after{display:none}
+
+/* ==== CEF-bulletproof panel: Wallpaper Engine's embedded renderer crashes on
+   gradient text / CSS filters / layered translucent paint over a live canvas.
+   In WE the panel uses flat solid surfaces only. Browser keeps the rich dock. ==== */
+body.we-mode #dock{
+  background:#171034;
+  box-shadow:none;
+  scrollbar-color:#c7b2ff #241a4d;
+}
+body.we-mode #dock::-webkit-scrollbar{width:10px}
+body.we-mode #dock::-webkit-scrollbar-track{background:#241a4d;border-radius:0}
+body.we-mode #dock::-webkit-scrollbar-thumb{background:#c7b2ff;border-radius:5px;border:2px solid #171034}
+body.we-mode #dock::-webkit-scrollbar-thumb:hover{background:#8ce8ff}
+body.we-mode .dock-title{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#ffffff}
+body.we-mode .dock-mark{filter:none}
+body.we-mode .grp-t::after{background:#3a2c6e}
+body.we-mode input[type=range]::-webkit-slider-runnable-track{background:#6f5bb5;opacity:1}
+body.we-mode input[type=range]::-webkit-slider-thumb{box-shadow:none;border:2px solid #8ce8ff;transition:none}
+body.we-mode input[type=range]::-webkit-slider-thumb:hover{transform:none}
+body.we-mode input[type=range]::-moz-range-track{background:#6f5bb5}
+body.we-mode select{background-color:#241a4d}
+body.we-mode .btn{background:#241a4d;transition:none}
+body.we-mode .btn:hover{background:#33265c;transform:none}
+body.we-mode .btn.primary{background:#5b3f8f;border-color:#c7b2ff}
+body.we-mode .btn.primary:hover{background:#6d4daa}
+body.we-mode .sw .track{transition:none}
+body.we-mode .sw input:checked + .track{background:#8ce8ff}
+body.we-mode .sw .track::after{transition:none}
+body.we-mode .dock-foot kbd{background:#241a4d}
+body.we-mode #minibar{background:#171034;box-shadow:none}
+body.we-mode .drop-overlay{background:rgba(22,12,46,.9)}
+body.we-mode .drop-card{background:#241a4d;box-shadow:none}
+body.we-mode .toast{background:#241a4d;box-shadow:none}
+body.we-mode #credits{background:rgba(9,5,24,.92)}
+body.we-mode .credits-card{background:#171034;box-shadow:none;scrollbar-color:#c7b2ff #241a4d}
+body.we-mode .credits-card::-webkit-scrollbar-thumb{background:#c7b2ff}
+body.we-mode .credits-card h2{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#ffffff}
+body.we-mode .credits-card .note{background:#2b1a44}
+
+.drop-overlay{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;
+  background:rgba(22,12,46,.86);opacity:0;pointer-events:none;transition:opacity .2s}
+.drop-overlay.visible{opacity:1}
+.drop-card{padding:28px 44px;border-radius:28px;background:rgba(255,240,255,.16);border:2px dashed rgba(255,220,248,.75);
+  text-align:center;font-size:20px;font-weight:700;color:#fff;box-shadow:0 20px 60px rgba(10,4,24,.45)}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(16px);z-index:60;
+  padding:10px 20px;border-radius:999px;background:linear-gradient(135deg,rgba(42,27,82,.96),rgba(26,16,54,.96));
+  border:1px solid rgba(255,224,248,.4);font-size:13px;font-weight:700;color:#fff6ff;opacity:0;pointer-events:none;
+  transition:opacity .22s,transform .22s}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+#credits{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;
+  background:rgba(9,5,24,.88);opacity:0;pointer-events:none;transition:opacity .22s}
+#credits.show{opacity:1;pointer-events:auto}
+.credits-card{width:min(620px,92vw);max-height:86vh;overflow-y:auto;padding:30px 34px;border-radius:22px;
+  background:linear-gradient(165deg,rgba(38,25,80,.96),rgba(17,10,42,.98));border:1px solid var(--line);
+  box-shadow:0 30px 90px rgba(4,1,16,.7);scrollbar-width:thin;scrollbar-color:var(--acc3) transparent}
+.credits-card::-webkit-scrollbar{width:8px}
+.credits-card::-webkit-scrollbar-thumb{background:var(--acc3);border-radius:8px}
+.credits-card h2{font-family:Nunito,sans-serif;font-weight:900;font-size:22px;letter-spacing:.05em;margin-bottom:4px;
+  background:linear-gradient(100deg,#fff,var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent}
+.credits-card .tag{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.16em;color:var(--acc2);margin-bottom:18px}
+.credits-card dl{display:grid;grid-template-columns:96px 1fr;gap:9px 14px;font-size:13px;line-height:1.6}
+.credits-card dt{font-weight:700;color:var(--acc)}
+.credits-card dd{color:var(--txt2)}
+.credits-card dd b{color:var(--txt)}
+.credits-card .note{margin-top:18px;padding:12px 14px;border-radius:12px;background:rgba(255,158,210,.1);
+  border:1px solid rgba(255,158,210,.3);font-size:12px;line-height:1.7;color:#ffd9ee}
+.credits-card .btn{margin-top:18px}
+
+input[type=file]{display:none}
+
+@media (max-width:900px){
+  body{flex-direction:column}
+  #app-main{height:auto;aspect-ratio:16/9;flex:none;width:100%}
+  #dock{width:100%;flex:1;height:auto;border-left:none;border-top:1px solid var(--line)}
+  body.we-mode #dock{position:fixed;left:0;right:0;top:auto;bottom:0;height:46vh;width:100%}
+  #minibar{top:10px;right:10px}
+}
+</style>
+</head>
+<body>
+<audio id="bgm" loop crossorigin="anonymous" preload="auto"></audio>
+<input id="audio-file-input" type="file" accept=".mp3,.wav,.flac,.ogg,.m4a,audio/*">
+<input id="image-file-input" type="file" accept="image/*">
+
+<div id="app-main">
+  <div class="viewport-wrapper">
+    <div class="stage" id="stage">
+      <canvas id="wallpaper-canvas" width="2560" height="1440"></canvas>
+    </div>
+  </div>
+</div>
+
+<aside id="dock">
+  <div class="dock-head">
+    <svg class="dock-mark" viewBox="0 0 40 40" aria-hidden="true">
+      <defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#ff9ed2"/><stop offset="1" stop-color="#8ce8ff"/>
+      </linearGradient></defs>
+      <path d="M20 2c1.6 9.4 8.6 16.4 18 18-9.4 1.6-16.4 8.6-18 18-1.6-9.4-8.6-16.4-18-18C11.4 18.4 18.4 11.4 20 2z" fill="url(#mg)"/>
+      <circle cx="31" cy="9" r="3.2" fill="#ffe6b8"/>
+    </svg>
+    <div>
+      <div class="dock-title">GEMINI // NEKO</div>
+      <div class="dock-sub">UNIT 04 · DREAMY EDITION</div>
+    </div>
+  </div>
+
+  <div class="grp">
+    <div class="grp-t">Audio <i>音频</i></div>
+    <div class="row">
+      <select id="sel-source" aria-label="音频源">
+        <option value="demo" selected>✨ 内置音乐盒演示</option>
+        <option value="bgm">🎵 内置 BGM（assets/bgm.mp3，若存在）</option>
+        <option value="file">📁 自定义音频文件</option>
+        <option value="idle">🌙 静音呼吸模式</option>
+      </select>
+    </div>
+    <div class="row"><button class="btn primary" id="btn-play" type="button">▶ 播放</button></div>
+    <div class="row">
+      <div class="row-l"><span>音量</span><b id="rng-volume-val">80%</b></div>
+      <input type="range" id="rng-volume" min="0" max="100" step="1" value="80">
+    </div>
+  </div>
+
+  <div class="grp">
+    <div class="grp-t">Motion <i>律动</i></div>
+    <div class="row">
+      <div class="row-l"><span>律动强度</span><b id="rng-intensity-val">100%</b></div>
+      <input type="range" id="rng-intensity" min="0" max="200" step="1" value="100">
+    </div>
+    <div class="row">
+      <div class="row-l"><span>鼠标视差</span><b id="rng-parallax-val">100%</b></div>
+      <input type="range" id="rng-parallax" min="0" max="200" step="1" value="100">
+    </div>
+    <div class="row">
+      <div class="row-l"><span>呼吸缩放</span><b id="rng-breath-val">100%</b></div>
+      <input type="range" id="rng-breath" min="0" max="200" step="1" value="100">
+    </div>
+    <div class="row">
+      <div class="row-l"><span>循环周期</span><b></b></div>
+      <select id="sel-loop" aria-label="循环周期">
+        <option value="7.5">7.5 秒 · 轻快</option>
+        <option value="15" selected>15 秒 · 标准</option>
+        <option value="30">30 秒 · 舒缓</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="grp">
+    <div class="grp-t">Atmosphere <i>氛围</i></div>
+    <div class="row">
+      <div class="row-l"><span>星尘数量</span><b id="rng-stardust-val">84</b></div>
+      <input type="range" id="rng-stardust" min="0" max="220" step="1" value="84">
+    </div>
+    <div class="row">
+      <div class="row-l"><span>玻璃气泡</span><b id="rng-bubbles-val">14</b></div>
+      <input type="range" id="rng-bubbles" min="0" max="40" step="1" value="14">
+    </div>
+    <div class="row">
+      <div class="row-l"><span>光晕 / 辉光</span><b id="rng-glow-val">100%</b></div>
+      <input type="range" id="rng-glow" min="0" max="200" step="1" value="100">
+    </div>
+    <label class="sw"><span>胶片颗粒</span><input type="checkbox" id="tgl-grain" checked><span class="track"></span></label>
+  </div>
+
+  <div class="grp">
+    <div class="grp-t">Color <i>色彩</i></div>
+    <div class="row">
+      <select id="sel-theme" aria-label="主题配色">
+        <option value="dream">梦幻紫 · Dream</option>
+        <option value="aurora">极光青 · Aurora</option>
+        <option value="sakura">樱粉 · Sakura</option>
+        <option value="midnight">星夜蓝 · Midnight</option>
+        <option value="amber">琥珀 · Amber</option>
+      </select>
+    </div>
+    <div class="row">
+      <div class="row-l"><span>底图色相</span><b id="rng-hue-val">0°</b></div>
+      <input type="range" id="rng-hue" min="-180" max="180" step="1" value="0">
+    </div>
+    <div class="row">
+      <div class="row-l"><span>底图饱和</span><b id="rng-saturation-val">100%</b></div>
+      <input type="range" id="rng-saturation" min="0" max="200" step="1" value="100">
+    </div>
+  </div>
+
+  <div class="grp">
+    <div class="grp-t">Layers <i>图层</i></div>
+    <label class="sw"><span>构成主义 HUD</span><input type="checkbox" id="tgl-hud" checked><span class="track"></span></label>
+    <label class="sw"><span>蓝图网格</span><input type="checkbox" id="tgl-grid" checked><span class="track"></span></label>
+    <label class="sw"><span>机械星环</span><input type="checkbox" id="tgl-astrolabe" checked><span class="track"></span></label>
+    <label class="sw"><span>漂浮音符</span><input type="checkbox" id="tgl-notes" checked><span class="track"></span></label>
+  </div>
+
+  <div class="grp">
+    <div class="grp-t">Performance <i>性能</i></div>
+    <div class="row">
+      <div class="row-l"><span>渲染质量</span><b></b></div>
+      <select id="sel-quality" aria-label="渲染质量">
+        <option value="high" selected>高 · 全辉光 / 颗粒 / 60fps</option>
+        <option value="medium">中 · 辉光 70% / 60fps</option>
+        <option value="low">低 · 无颗粒光射线 / 30fps</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="grp">
+    <div class="grp-t">Assets <i>素材</i></div>
+    <div class="btn-row">
+      <button class="btn" id="btn-image" type="button">🖼 替换底图</button>
+      <button class="btn" id="btn-audio" type="button">🎵 载入音频</button>
+    </div>
+  </div>
+
+  <div class="grp">
+    <div class="grp-t">Actions</div>
+    <div class="btn-row three">
+      <button class="btn" id="btn-random" type="button">🎲 随机</button>
+      <button class="btn" id="btn-reset" type="button">↺ 重置</button>
+      <button class="btn" id="btn-export" type="button">⬇ 导出</button>
+    </div>
+    <div class="row" style="margin-top:8px"><button class="btn" id="btn-hide" type="button">隐藏面板 [H]</button></div>
+  </div>
+
+  <div class="dock-foot">
+    <button class="btn" id="btn-credits" type="button" style="margin-bottom:10px">✦ 素材来源 / Credits</button>
+    <kbd>H</kbd> 面板 · <kbd>Space</kbd> 播放 · <kbd>C</kbd> 来源<br>
+    支持直接拖入音频 / 图片文件。<br>
+    二创 · 非商用 · 详见 CREDITS.md
+  </div>
+</aside>
+
+<div id="minibar">
+  <button class="btn primary" id="mini-play" type="button">▶ 播放</button>
+  <button class="btn" id="mini-export" type="button">⬇</button>
+  <button class="btn" id="mini-show" type="button">面板 [H]</button>
+</div>
+
+<div class="drop-overlay" id="drop-overlay">
+  <div class="drop-card">✦ 松开即可加载音频 (.mp3/.wav/.flac) 或壁纸底图 ✦</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div id="credits">
+  <div class="credits-card">
+    <h2>GEMINI // NEKO</h2>
+    <div class="tag">PROJECT ARGON STYLE · FAN-MADE · NON-COMMERCIAL</div>
+    <dl>
+      <dt>网页 / 代码</dt><dd>网页端 <b>Gemini（hydrogen）</b> 生成原始 HTML，本仓库在其基础上重构为 Wallpaper Engine 工程。</dd>
+      <dt>背景图像</dt><dd>由 <b>GPT</b> 绘制的梦幻星空猫耳少女宽幅底图（2752×1536）。</dd>
+      <dt>角色立绘</dt><dd>来自哔哩哔哩 <b>@zipzipipipe</b> 的角色立绘，底图据其二次创作。</dd>
+      <dt>音乐</dt><dd><b>Yunomi, Kuishinbo Akachan — 恋の星占い、海をさして (feat. くいしんぼあかちゃん &amp; Azuki)</b>，词曲 Yunomi / KOTONOHOUSE。版权归原作者与厂牌所有；<b>仅用于宣传视频</b>，壁纸包不附带该音频。</dd>
+      <dt>风格参考</dt><dd>哔哩哔哩 <b>高锰酸猫</b>《【PROJECT ARGON】GEMINI 动态壁纸｜2K 60fps 纯代码渲染》(BV1NhkzzCECh)。</dd>
+      <dt>字体</dt><dd>Nunito / Quicksand / JetBrains Mono（SIL Open Font License）。</dd>
+    </dl>
+    <div class="note">本项目为爱好者二次创作，<b>仅供个人学习与桌面美化，禁止任何商用</b>。素材版权归原作者所有；若权利方提出异议，将立即下架相关内容。上传创意工坊 / GitHub 前请自行确认所在地区与平台的相关规则。</div>
+    <button class="btn primary" id="credits-close" type="button">关闭</button>
+  </div>
+</div>
+
+<script src="assets/neko.js"></script>
+</body>
+</html>

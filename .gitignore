@@ -1,0 +1,11 @@
+node_modules/
+_build/
+*.log
+.DS_Store
+Thumbs.db
+frames/
+prev/
+# 90s 宣传视频母版约 96MB：不入 git，请走 GitHub Release 附件或外链分发
+promo/gemini-neko-promo-90s.mp4
+# 构建产物 / Release 附件（zip 与视频母版走 Release，不入 git）
+dist/

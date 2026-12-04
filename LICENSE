@@ -1,0 +1,42 @@
+GEMINI // NEKO — 非商用二次创作许可
+NON-COMMERCIAL FAN-WORK LICENSE
+Version 1.0 · 2026-12-04
+
+Copyright (c) 2026 the repository maintainers (refactor / integration code only).
+All third-party assets are NOT covered by this license and remain the property
+of their original creators. See CREDITS.md.
+
+1. 授权范围 / GRANT
+   任何人可免费获取、复制、修改、再分发本仓库的「重构代码与文档」部分，
+   并可将完整壁纸包用于个人桌面美化（Wallpaper Engine / 浏览器），
+   前提是完全遵守本许可与 CREDITS.md 中的素材声明。
+
+2. 禁止商用 / NON-COMMERCIAL
+   禁止将本项目或其任何部分（含截图、宣传视频、底图、内置音频）用于任何
+   商业目的：包括但不限于售卖、付费订阅、广告变现、商业项目集成、
+   以本项目素材为主体的付费内容。
+
+3. 第三方素材 / THIRD-PARTY ASSETS
+   角色立绘（哔哩哔哩 @zipzipipipe）、GPT 绘制底图、内置音乐
+   （Yunomi — 恋の星占い、海をさして）与风格参考作品的权利归原权利方所有。
+   本许可不授予你对这些素材的任何权利；你的使用须自行符合原权利方条款
+   与所在平台规则。权利方提出异议时须立即停止使用并删除。
+
+4. 署名 / ATTRIBUTION
+   再分发时必须保留 CREDITS.md 与本 LICENSE，并在显著位置保留素材来源声明
+   （Gemini hydrogen / GPT / @zipzipipipe / Yunomi / 高锰酸猫）。
+
+5. 字体 / FONTS
+   Nunito、Quicksand、JetBrains Mono 依 SIL Open Font License 1.1 授权，
+   其条款独立于本许可并优先适用于字体文件本身。
+
+6. 免责 / DISCLAIMER
+   本项目按「现状」提供，不附任何明示或暗示担保。作者不对使用本项目
+   产生的任何直接或间接损失承担责任。
+
+7. 终止 / TERMINATION
+   违反本许可任一条款即自动终止授权；终止后须删除全部副本。
+
+---
+SPDX-like identifier: LicenseRef-NonCommercial-FanWork-1.0
+This is a custom non-commercial fan-work license, NOT an OSI-approved license.

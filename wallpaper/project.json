@@ -1,0 +1,252 @@
+{
+  "contentrating": "Everyone",
+  "description": "GEMINI // NEKO — 构成主义梦幻音频响应动态壁纸（纯 Canvas 渲染，分辨率自适应铺满任意比例桌面）。\n\n✦ 实时响应系统播放的声音：低频冲击 / 56 段频谱 / 果冻气泡 / 星尘 sweep\n✦ 鼠标视差、呼吸缩放、机械星环、蓝图网格、瑞士排版 HUD\n✦ 5 套主题配色 + 底图色相 / 饱和调节，17 项实时参数（WE 属性侧栏调节，桌面无悬浮 UI）\n✦ 三档渲染质量 + 帧率上限，针对 Wallpaper Engine 内嵌渲染器做过 GPU 负载加固（无 backdrop-filter）\n✦ 支持拖入 / 属性指定自定义音频与底图；内置音乐盒演示律动；不附带任何版权音乐\n\n素材来源：网页端 Gemini(hydrogen) 生成 HTML；底图由 GPT 绘制；角色立绘来自哔哩哔哩 @zipzipipipe；风格参考 B站 高锰酸猫【PROJECT ARGON】GEMINI 动态壁纸 (BV1NhkzzCECh)。\n\n本项目为爱好者二创，仅供个人学习与桌面美化，禁止商用。素材版权归原作者所有。",
+  "file": "index.html",
+  "general": {
+    "supportsaudioprocessing": true,
+    "properties": {
+      "schemecolor": {
+        "order": 0,
+        "text": "ui_browse_properties_scheme_color",
+        "type": "color",
+        "value": "0.55 0.91 1"
+      },
+      "showpanel": {
+        "order": 1,
+        "text": "显示桌面控制面板（Canvas 内置控制台 · 默认关闭，按 H 呼出）",
+        "type": "bool",
+        "value": false
+      },
+      "audiosource": {
+        "order": 2,
+        "text": "音频源",
+        "type": "combo",
+        "value": "demo",
+        "options": [
+          {
+            "label": "音乐盒演示",
+            "value": "demo"
+          },
+          {
+            "label": "内置 BGM（若存在）",
+            "value": "bgm"
+          },
+          {
+            "label": "自定义文件",
+            "value": "file"
+          },
+          {
+            "label": "静音呼吸",
+            "value": "idle"
+          }
+        ]
+      },
+      "autoplay": {
+        "order": 3,
+        "text": "启动时自动播放音频",
+        "type": "bool",
+        "value": false
+      },
+      "volume": {
+        "order": 4,
+        "text": "音量",
+        "type": "slider",
+        "value": 80,
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "theme": {
+        "order": 5,
+        "text": "主题配色",
+        "type": "combo",
+        "value": "dream",
+        "options": [
+          {
+            "label": "梦幻紫 Dream",
+            "value": "dream"
+          },
+          {
+            "label": "极光青 Aurora",
+            "value": "aurora"
+          },
+          {
+            "label": "樱粉 Sakura",
+            "value": "sakura"
+          },
+          {
+            "label": "星夜蓝 Midnight",
+            "value": "midnight"
+          },
+          {
+            "label": "琥珀 Amber",
+            "value": "amber"
+          }
+        ]
+      },
+      "hue": {
+        "order": 6,
+        "text": "底图色相",
+        "type": "slider",
+        "value": 0,
+        "min": -180,
+        "max": 180,
+        "step": 1
+      },
+      "saturation": {
+        "order": 7,
+        "text": "底图饱和",
+        "type": "slider",
+        "value": 100,
+        "min": 0,
+        "max": 200,
+        "step": 1
+      },
+      "intensity": {
+        "order": 8,
+        "text": "律动强度",
+        "type": "slider",
+        "value": 100,
+        "min": 0,
+        "max": 200,
+        "step": 1
+      },
+      "parallax": {
+        "order": 9,
+        "text": "鼠标视差",
+        "type": "slider",
+        "value": 100,
+        "min": 0,
+        "max": 200,
+        "step": 1
+      },
+      "breath": {
+        "order": 10,
+        "text": "呼吸缩放",
+        "type": "slider",
+        "value": 100,
+        "min": 0,
+        "max": 200,
+        "step": 1
+      },
+      "stardust": {
+        "order": 11,
+        "text": "星尘数量",
+        "type": "slider",
+        "value": 84,
+        "min": 0,
+        "max": 220,
+        "step": 1
+      },
+      "bubbles": {
+        "order": 12,
+        "text": "玻璃气泡",
+        "type": "slider",
+        "value": 14,
+        "min": 0,
+        "max": 40,
+        "step": 1
+      },
+      "glow": {
+        "order": 13,
+        "text": "光晕 / 辉光",
+        "type": "slider",
+        "value": 100,
+        "min": 0,
+        "max": 200,
+        "step": 1
+      },
+      "loop": {
+        "order": 14,
+        "text": "循环周期（秒）",
+        "type": "combo",
+        "value": "15",
+        "options": [
+          {
+            "label": "7.5 秒",
+            "value": "7.5"
+          },
+          {
+            "label": "15 秒",
+            "value": "15"
+          },
+          {
+            "label": "30 秒",
+            "value": "30"
+          }
+        ]
+      },
+      "hud": {
+        "order": 15,
+        "text": "构成主义 HUD",
+        "type": "bool",
+        "value": true
+      },
+      "grid": {
+        "order": 16,
+        "text": "蓝图网格",
+        "type": "bool",
+        "value": true
+      },
+      "astrolabe": {
+        "order": 17,
+        "text": "机械星环",
+        "type": "bool",
+        "value": true
+      },
+      "notes": {
+        "order": 18,
+        "text": "漂浮音符",
+        "type": "bool",
+        "value": true
+      },
+      "grain": {
+        "order": 19,
+        "text": "胶片颗粒",
+        "type": "bool",
+        "value": true
+      },
+      "customimage": {
+        "order": 20,
+        "text": "自定义底图",
+        "type": "file"
+      },
+      "customaudio": {
+        "order": 21,
+        "text": "自定义音频",
+        "type": "file"
+      },
+      "quality": {
+        "order": 22,
+        "text": "渲染质量（低 = 兼容模式）",
+        "type": "combo",
+        "value": "medium",
+        "options": [
+          {
+            "label": "高",
+            "value": "high"
+          },
+          {
+            "label": "中",
+            "value": "medium"
+          },
+          {
+            "label": "低 · 兼容",
+            "value": "low"
+          }
+        ]
+      }
+    }
+  },
+  "preview": "preview.jpg",
+  "tags": [
+    "Anime",
+    "Music",
+    "Relaxing",
+    "Cartoon"
+  ],
+  "title": "GEMINI // NEKO · 梦幻音频响应动态壁纸 2K",
+  "type": "web",
+  "version": 4,
+  "visibility": "public"
+}
