@@ -3,16 +3,16 @@
 > PROJECT ARGON 风格 · 2560×1440 纯 Canvas 渲染 · 适配 **Wallpaper Engine** 与浏览器  
 > 爱好者二次创作 · **仅供个人学习与桌面美化 · 禁止商用**
 
-**在线试玩**：<https://arisu00325.github.io/gemini-neko-wallpaper/wallpaper/>  
-**工程 / 视频下载**：<https://github.com/Arisu00325/gemini-neko-wallpaper/releases/tag/v1.1.0>  
-**仓库**：<https://github.com/Arisu00325/gemini-neko-wallpaper>
+**在线试玩**：<https://arisu00325.github.io/ai-chan-wallpaper/wallpaper/>  
+**工程 / 视频下载**：<https://github.com/Arisu00325/ai-chan-wallpaper/releases/tag/v1.1.0>  
+**仓库**：<https://github.com/Arisu00325/ai-chan-wallpaper>
 
 ## ✦ 本仓库包含两套壁纸
 
 | 壁纸 | 目录 | 在线试玩 | 一句话 |
 | --- | --- | --- | --- |
-| GEMINI // NEKO | `wallpaper/` | [试玩](https://arisu00325.github.io/gemini-neko-wallpaper/wallpaper/) | 构成主义梦幻星空猫耳 · 5 主题 · AGC 小音量全幅律动 |
-| QWEN // MOONLIT LAKE | `wallpaper-qwen/` | [试玩](https://arisu00325.github.io/gemini-neko-wallpaper/wallpaper-qwen/) | 月夜湖畔执扇提灯 · 4 套 UI 主题 · 底图保持原画色彩 |
+| GEMINI // NEKO | `wallpaper/` | [试玩](https://arisu00325.github.io/ai-chan-wallpaper/wallpaper/) | 构成主义梦幻星空猫耳 · 5 主题 · AGC 小音量全幅律动 |
+| QWEN // MOONLIT LAKE | `wallpaper-qwen/` | [试玩](https://arisu00325.github.io/ai-chan-wallpaper/wallpaper-qwen/) | 月夜湖畔执扇提灯 · 4 套 UI 主题 · 底图保持原画色彩 |
 
 两套均为 WE Web 工程 + 浏览器双形态，共用同一份非商用 [LICENSE](LICENSE)；
 各自素材声明见 [CREDITS.md](CREDITS.md) 与 [wallpaper-qwen/CREDITS.md](wallpaper-qwen/CREDITS.md)。
@@ -121,7 +121,7 @@ Wallpaper Engine 属性面板与浏览器控制台共用同一套参数（`asset
 ## ✦ 宣传视频
 
 母版：`promo/gemini-neko-promo-90s.mp4` · 1920×1080 · 60fps · 90s · H.264 + AAC 320k  
-（约 96MB，不入 git；已作为 [Release v1.0.0 附件](https://github.com/Arisu00325/gemini-neko-wallpaper/releases/download/v1.0.0/gemini-neko-promo-90s.mp4) 分发，封面见 `promo/cover.jpg`）  
+（约 96MB，不入 git；已作为 [Release v1.0.0 附件](https://github.com/Arisu00325/ai-chan-wallpaper/releases/download/v1.0.0/gemini-neko-promo-90s.mp4) 分发，封面见 `promo/cover.jpg`）  
 逐帧离线渲染（真实 BGM 频谱驱动），含功能展示、控制台演示、WE / 浏览器安装说明与素材来源页。  
 BGM 采用渐进式进入：低通滤波逐渐打开 + 音量爬升（实测 RMS −31dB → −8.7dB），副歌在 00:24.5 落下，01:24 起淡出。  
 简介与素材声明见 [promo/视频简介.md](promo/视频简介.md)。
