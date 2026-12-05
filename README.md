@@ -7,6 +7,17 @@
 **工程 / 视频下载**：<https://github.com/Arisu00325/gemini-neko-wallpaper/releases/tag/v1.1.0>  
 **仓库**：<https://github.com/Arisu00325/gemini-neko-wallpaper>
 
+## ✦ 本仓库包含两套壁纸
+
+| 壁纸 | 目录 | 在线试玩 | 一句话 |
+| --- | --- | --- | --- |
+| GEMINI // NEKO | `wallpaper/` | [试玩](https://arisu00325.github.io/gemini-neko-wallpaper/wallpaper/) | 构成主义梦幻星空猫耳 · 5 主题 · AGC 小音量全幅律动 |
+| QWEN // MOONLIT LAKE | `wallpaper-qwen/` | [试玩](https://arisu00325.github.io/gemini-neko-wallpaper/wallpaper-qwen/) | 月夜湖畔执扇提灯 · 4 套 UI 主题 · 底图保持原画色彩 |
+
+两套均为 WE Web 工程 + 浏览器双形态，共用同一份非商用 [LICENSE](LICENSE)；
+各自素材声明见 [CREDITS.md](CREDITS.md) 与 [wallpaper-qwen/CREDITS.md](wallpaper-qwen/CREDITS.md)。
+下文安装 / 兼容性 / 参数说明以 NEKO 为例，QWEN 的差异见 [wallpaper-qwen/README.md](wallpaper-qwen/README.md)。
+
 ![preview](wallpaper/preview.gif)
 
 | 浏览器控制台 | 实时调参 |

@@ -1,0 +1,215 @@
+{
+  "contentrating": "Everyone",
+  "description": "QWEN // MOONLIT LAKE — 月夜湖畔音频响应动态壁纸（纯 Canvas 渲染，分辨率自适应铺满任意比例桌面）。\n\n✦ 实时响应系统播放的声音：低频冲击 / 56 段月夜频谱 / 花瓣随风加速 / 漂浮音符\n✦ 鼠标视差、呼吸缩放、桃花梅花粒子、bokeh 光斑、月 / 帽徽 / 莲灯三处镜头光斑\n✦ 4 套 UI 主题配色（月夜蓝 / 莲灯暖 / 樱雨 / 青碧），底图保持原画色彩、不含色相调节\n✦ 实时参数控制台（WE 属性侧栏 + 桌面按 H 呼出 Canvas 内置面板），桌面无悬浮 UI\n✦ 三档渲染质量 + 帧率上限，针对 Wallpaper Engine 内嵌渲染器做过 GPU 负载加固（无 backdrop-filter）\n✦ 支持拖入 / 属性指定自定义音频与底图；内置月夜清音演示律动；不附带任何版权音乐\n\n素材来源：网页端 Gemini(hydrogen) 生成 HTML；底图由 GPT 绘制；角色立绘来自哔哩哔哩 @zipzipipipe。\n\n本项目为爱好者二创，仅供个人学习与桌面美化，禁止商用。素材版权归原作者所有。",
+  "file": "index.html",
+  "general": {
+    "supportsaudioprocessing": true,
+    "properties": {
+      "schemecolor": {
+        "order": 0,
+        "text": "ui_browse_properties_scheme_color",
+        "type": "color",
+        "value": "0.55 0.91 1"
+      },
+      "showpanel": {
+        "order": 1,
+        "text": "显示桌面控制面板（Canvas 内置 · 默认关闭，按 H 呼出）",
+        "type": "bool",
+        "value": false
+      },
+      "audiosource": {
+        "order": 2,
+        "text": "音频源",
+        "type": "combo",
+        "value": "demo",
+        "options": [
+          { "label": "月夜清音演示", "value": "demo" },
+          { "label": "内置 BGM（若存在）", "value": "bgm" },
+          { "label": "自定义文件", "value": "file" },
+          { "label": "静音呼吸", "value": "idle" }
+        ]
+      },
+      "autoplay": {
+        "order": 3,
+        "text": "启动时自动播放音频",
+        "type": "bool",
+        "value": false
+      },
+      "volume": {
+        "order": 4,
+        "text": "音量",
+        "type": "slider",
+        "value": 80,
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "theme": {
+        "order": 5,
+        "text": "UI 主题配色",
+        "type": "combo",
+        "value": "moonlit",
+        "options": [
+          { "label": "月夜蓝 Moonlit", "value": "moonlit" },
+          { "label": "莲灯暖 Lantern", "value": "lantern" },
+          { "label": "樱雨 Sakura", "value": "sakura" },
+          { "label": "青碧 Jade", "value": "jade" }
+        ]
+      },
+      "intensity": {
+        "order": 6,
+        "text": "律动强度",
+        "type": "slider",
+        "value": 100,
+        "min": 0,
+        "max": 200,
+        "step": 1
+      },
+      "parallax": {
+        "order": 7,
+        "text": "鼠标视差",
+        "type": "slider",
+        "value": 100,
+        "min": 0,
+        "max": 200,
+        "step": 1
+      },
+      "breath": {
+        "order": 8,
+        "text": "呼吸缩放",
+        "type": "slider",
+        "value": 100,
+        "min": 0,
+        "max": 200,
+        "step": 1
+      },
+      "blossoms": {
+        "order": 9,
+        "text": "花瓣数量",
+        "type": "slider",
+        "value": 68,
+        "min": 0,
+        "max": 120,
+        "step": 1
+      },
+      "bokeh": {
+        "order": 10,
+        "text": "光斑数量",
+        "type": "slider",
+        "value": 16,
+        "min": 0,
+        "max": 32,
+        "step": 1
+      },
+      "glow": {
+        "order": 11,
+        "text": "光晕 / 辉光",
+        "type": "slider",
+        "value": 100,
+        "min": 0,
+        "max": 200,
+        "step": 1
+      },
+      "spectrum": {
+        "order": 12,
+        "text": "月夜频谱",
+        "type": "bool",
+        "value": true
+      },
+      "wordmark": {
+        "order": 13,
+        "text": "QWEN 字标锁组",
+        "type": "bool",
+        "value": true
+      },
+      "notes": {
+        "order": 14,
+        "text": "漂浮音符",
+        "type": "bool",
+        "value": true
+      },
+      "loop": {
+        "order": 15,
+        "text": "循环周期（秒）",
+        "type": "combo",
+        "value": "15",
+        "options": [
+          { "label": "7.5 秒", "value": "7.5" },
+          { "label": "15 秒", "value": "15" },
+          { "label": "30 秒", "value": "30" }
+        ]
+      },
+      "quality": {
+        "order": 16,
+        "text": "渲染质量（低 = 兼容模式）",
+        "type": "combo",
+        "value": "medium",
+        "options": [
+          { "label": "高", "value": "high" },
+          { "label": "中", "value": "medium" },
+          { "label": "低 · 兼容", "value": "low" }
+        ]
+      },
+      "sensitivity": {
+        "order": 17,
+        "text": "响应灵敏度（×0.25–3）",
+        "type": "slider",
+        "value": 100,
+        "min": 25,
+        "max": 300,
+        "step": 5
+      },
+      "customimage": {
+        "order": 18,
+        "text": "自定义底图",
+        "type": "file"
+      },
+      "customaudio": {
+        "order": 19,
+        "text": "自定义音频",
+        "type": "file"
+      },
+      "hud": {
+        "order": 20,
+        "text": "遥测 HUD（相位 / 能量读数 / 游标尺）",
+        "type": "bool",
+        "value": true
+      },
+      "grid": {
+        "order": 21,
+        "text": "蓝图网格",
+        "type": "bool",
+        "value": true
+      },
+      "astrolabe": {
+        "order": 22,
+        "text": "机械星环",
+        "type": "bool",
+        "value": true
+      },
+      "beams": {
+        "order": 23,
+        "text": "斜向光束",
+        "type": "bool",
+        "value": true
+      },
+      "watermark": {
+        "order": 24,
+        "text": "水印排版",
+        "type": "bool",
+        "value": true
+      }
+    }
+  },
+  "preview": "preview.jpg",
+  "tags": [
+    "Anime",
+    "Music",
+    "Relaxing",
+    "Cartoon"
+  ],
+  "title": "QWEN // MOONLIT LAKE · 月夜湖畔音频响应动态壁纸 2K",
+  "type": "web",
+  "version": 1,
+  "visibility": "public"
+}

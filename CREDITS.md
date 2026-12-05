@@ -48,7 +48,17 @@
   （1920×1080 / 60fps / 90s），叠加字幕、功能标注与安装说明图形；
   配乐为第 3 节曲目的处理节选。视频简介声明见 `promo/视频简介.md`。
 
-## 7. 下架承诺
+## 7. 第二套壁纸：QWEN // MOONLIT LAKE（`wallpaper-qwen/`）
+
+- 原始 HTML：网页端 **Gemini（hydrogen）** 生成的 `qwen_moonlit_lake.html`，重构时完整保留原稿视觉版面。
+- 背景底图：**GPT 绘制**的月夜湖畔少女宽幅图（默认执扇提灯 / alternate 莲灯湖畔），
+  工程内仅做 lanczos 2× + 轻 unsharp 预处理，不改变画面内容。
+- 角色立绘：哔哩哔哩 **@zipzipipipe**（形象权利归原作者）。
+- 音乐：锦零 —《夏夜尽头》（词曲 EZLUN；出品 喜雨工作室）**仅用于其宣传视频**，壁纸包不附带任何版权音频。
+- 字体：同第 5 节（SIL OFL 1.1）。
+- 完整声明见 [`wallpaper-qwen/CREDITS.md`](wallpaper-qwen/CREDITS.md)。
+
+## 8. 下架承诺
 
 若任何素材权利方对本项目提出异议，请通过仓库 Issue 联系，
 维护者将第一时间删除相关内容并停止分发。
