@@ -1,6 +1,6 @@
 {
   "contentrating": "Everyone",
-  "description": "QWEN // MOONLIT LAKE — 月夜湖畔音频响应动态壁纸（纯 Canvas 渲染，分辨率自适应铺满任意比例桌面）。\n\n✦ 实时响应系统播放的声音：低频冲击 / 56 段月夜频谱 / 花瓣随风加速 / 漂浮音符\n✦ 鼠标视差、呼吸缩放、桃花梅花粒子、bokeh 光斑、月 / 帽徽 / 莲灯三处镜头光斑\n✦ 4 套 UI 主题配色（月夜蓝 / 莲灯暖 / 樱雨 / 青碧），底图保持原画色彩、不含色相调节\n✦ 实时参数控制台（WE 属性侧栏 + 桌面按 H 呼出 Canvas 内置面板），桌面无悬浮 UI\n✦ 三档渲染质量 + 帧率上限，针对 Wallpaper Engine 内嵌渲染器做过 GPU 负载加固（无 backdrop-filter）\n✦ 支持拖入 / 属性指定自定义音频与底图；内置月夜清音演示律动；不附带任何版权音乐\n\n素材来源：网页端 Gemini(hydrogen) 生成 HTML；底图由 GPT 绘制；角色立绘来自哔哩哔哩 @zipzipipipe。\n\n本项目为爱好者二创，仅供个人学习与桌面美化，禁止商用。素材版权归原作者所有。",
+  "description": "QWEN // MOONLIT LAKE — 月夜湖畔音频响应动态壁纸（纯 Canvas 渲染，分辨率自适应铺满任意比例桌面）。\n\n✦ 自动增益 AGC：系统/播放器小音量下依旧全幅律动，听感音量与视觉强度解耦\n✦ 实时响应系统播放的声音：低频冲击 / 56 段月夜频谱 / 花瓣随风加速 / 漂浮音符\n✦ 鼠标视差、呼吸缩放、桃花梅花粒子、bokeh 光斑、月 / 帽徽 / 莲灯三处镜头光斑\n✦ 4 套 UI 主题配色（月夜蓝 / 莲灯暖 / 樱雨 / 青碧），底图保持原画色彩、不含色相调节\n✦ 实时参数控制台（WE 属性侧栏 + 桌面按 H 呼出 Canvas 内置面板），桌面无悬浮 UI\n✦ 三档渲染质量 + 帧率上限，针对 Wallpaper Engine 内嵌渲染器做过 GPU 负载加固（无 backdrop-filter）\n✦ 支持拖入 / 属性指定自定义音频与底图；内置月夜清音演示律动；不附带任何版权音乐\n\n素材来源：网页端 Gemini(hydrogen) 生成 HTML；底图由 GPT 绘制；角色立绘来自哔哩哔哩 @zipzipipipe。\n\n本项目为爱好者二创，仅供个人学习与桌面美化，禁止商用。素材版权归原作者所有。",
   "file": "index.html",
   "general": {
     "supportsaudioprocessing": true,
@@ -23,10 +23,22 @@
         "type": "combo",
         "value": "demo",
         "options": [
-          { "label": "月夜清音演示", "value": "demo" },
-          { "label": "内置 BGM（若存在）", "value": "bgm" },
-          { "label": "自定义文件", "value": "file" },
-          { "label": "静音呼吸", "value": "idle" }
+          {
+            "label": "月夜清音演示",
+            "value": "demo"
+          },
+          {
+            "label": "内置 BGM（若存在）",
+            "value": "bgm"
+          },
+          {
+            "label": "自定义文件",
+            "value": "file"
+          },
+          {
+            "label": "静音呼吸",
+            "value": "idle"
+          }
         ]
       },
       "autoplay": {
@@ -50,10 +62,22 @@
         "type": "combo",
         "value": "moonlit",
         "options": [
-          { "label": "月夜蓝 Moonlit", "value": "moonlit" },
-          { "label": "莲灯暖 Lantern", "value": "lantern" },
-          { "label": "樱雨 Sakura", "value": "sakura" },
-          { "label": "青碧 Jade", "value": "jade" }
+          {
+            "label": "月夜蓝 Moonlit",
+            "value": "moonlit"
+          },
+          {
+            "label": "莲灯暖 Lantern",
+            "value": "lantern"
+          },
+          {
+            "label": "樱雨 Sakura",
+            "value": "sakura"
+          },
+          {
+            "label": "青碧 Jade",
+            "value": "jade"
+          }
         ]
       },
       "intensity": {
@@ -134,9 +158,18 @@
         "type": "combo",
         "value": "15",
         "options": [
-          { "label": "7.5 秒", "value": "7.5" },
-          { "label": "15 秒", "value": "15" },
-          { "label": "30 秒", "value": "30" }
+          {
+            "label": "7.5 秒",
+            "value": "7.5"
+          },
+          {
+            "label": "15 秒",
+            "value": "15"
+          },
+          {
+            "label": "30 秒",
+            "value": "30"
+          }
         ]
       },
       "quality": {
@@ -145,9 +178,18 @@
         "type": "combo",
         "value": "medium",
         "options": [
-          { "label": "高", "value": "high" },
-          { "label": "中", "value": "medium" },
-          { "label": "低 · 兼容", "value": "low" }
+          {
+            "label": "高",
+            "value": "high"
+          },
+          {
+            "label": "中",
+            "value": "medium"
+          },
+          {
+            "label": "低 · 兼容",
+            "value": "low"
+          }
         ]
       },
       "sensitivity": {
@@ -198,6 +240,12 @@
         "text": "水印排版",
         "type": "bool",
         "value": true
+      },
+      "agc": {
+        "order": 26,
+        "text": "自动增益 AGC（小音量也律动）",
+        "type": "bool",
+        "value": true
       }
     }
   },
@@ -210,6 +258,6 @@
   ],
   "title": "QWEN // MOONLIT LAKE · 月夜湖畔音频响应动态壁纸 2K",
   "type": "web",
-  "version": 1,
+  "version": 2,
   "visibility": "public"
 }

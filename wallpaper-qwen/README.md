@@ -14,6 +14,7 @@
 | 模块 | 说明 |
 | --- | --- |
 | 音频响应 | Web Audio `AnalyserNode`（FFT 2048）→ 低 / 中 / 高三频段 + 56 段对数频谱；低频冲击驱动花瓣 beat 缩放与光斑脉冲 |
+| 自动增益 AGC | 峰值参考慢衰减 + 增益上限 ×6：系统/播放器小音量下依旧全幅律动；听感音量与视觉强度解耦；可关 |
 | 月夜频谱 | 左下 56 段圆角渐变频谱 + 峰值漂浮音符（可关） |
 | 氛围层 | 0–120 片桃花 / 梅花 / 花瓣 · 0–32 团 bokeh 光斑 · 月 / 帽徽 / 莲灯三处镜头光斑 |
 | 鼠标视差 | 指针驱动底图与花瓣分层位移，阻尼平滑 |
@@ -36,7 +37,7 @@
    `Steam\steamapps\common\wallpaper_engine\projects\myprojects\qwen-moonlit\`
    （文件夹内直接包含 `project.json` 与 `index.html`）。
 3. 打开 Wallpaper Engine → 已安装列表中选择 **QWEN // MOONLIT LAKE · 月夜湖畔音频响应动态壁纸 2K**。
-4. 右侧属性面板可调 20 项参数；`supportsaudioprocessing` 已启用，壁纸直接响应系统播放的声音。
+4. 右侧属性面板可调 26 项参数；`supportsaudioprocessing` 已启用，壁纸直接响应系统播放的声音。
    - **不附带任何版权音乐**：默认音频源为内置月夜清音合成器；想听自己的歌请拖入文件或在属性里指定「自定义音频」。
    - **桌面默认无任何悬浮 UI**：所有调节都在 WE 属性侧栏完成；勾选「显示桌面控制面板」或按 <kbd>H</kbd> 才会在桌面右侧呼出 Canvas 内置面板。
    - 系统静音时自动回到 idle 呼吸律动，桌面不会「死掉」。
@@ -66,7 +67,8 @@
 
 音频源 · 音量 · 律动强度 · 鼠标视差 · 呼吸缩放 · 花瓣数量 · 光斑数量 · 光晕/辉光 ·
 月夜频谱 · 署名水印 · 漂浮音符 · 循环周期 · UI 主题 · 渲染质量 · 响应灵敏度 ·
-自定义底图 · 自定义音频 · 显示桌面面板 · 自动播放 · schemecolor
+自动增益 AGC · 自定义底图 · 自定义音频 · 显示桌面面板 · 自动播放 ·
+遥测 HUD · 蓝图网格 · 机械星环 · 斜向光束 · 水印排版 · schemecolor
 
 ## ✦ 宣传视频
 
@@ -112,7 +114,7 @@ node scripts/concat.mjs                         # 拼接 + BGM 13s 渐进混音 
 ```
 qwen-wallpaper/
 ├─ wallpaper/            # Wallpaper Engine 工程（可直接复制 / 订阅）
-│  ├─ project.json       # WE 工程描述 + 20 项用户属性
+│  ├─ project.json       # WE 工程描述 + 26 项用户属性
 │  ├─ index.html         # 舞台 + 控制台 + credits
 │  └─ assets/            # qwen.js / bg.png / bg-alt.png / 可变字体（不含版权音频）
 ├─ promo/

@@ -35,6 +35,7 @@
     theme: "moonlit",
     quality: IS_WE ? "medium" : "high",
     sensitivity: 1,
+    agc: true,
     spectrum: true,
     wordmark: true,
     notes: true,
@@ -465,8 +466,10 @@
     bass: 0, mid: 0, high: 0, energy: 0,
     bassBeatImpulse: 0, prevBass: 0,
     spectrumBars: new Float32Array(56),
-    isLiveAudio: false
+    isLiveAudio: false, gain: 1
   };
+  // listening-volume-independent response: slow-decaying peak reference + gain
+  let agcLevel = 0;
   function updateAudioBands(timeSec, dt) {
     let data = null, usingLive = false;
     if (spectrumBin && spectrumBin.length >= 1024) {
@@ -496,19 +499,29 @@
         for (let i = s; i <= e; i++) sum += data[i];
         return sum / ((e - s + 1) * 255);
       };
-      rawBass = Math.min(1, avgRange(bassStart, bassEnd) * 1.45 * gain);
-      rawMid = Math.min(1, avgRange(midStart, midEnd) * 1.65 * gain);
-      rawHigh = Math.min(1, avgRange(highStart, highEnd) * 2.1 * gain);
+      const b0 = avgRange(bassStart, bassEnd) * 1.45;
+      const m0 = avgRange(midStart, midEnd) * 1.65;
+      const h0 = avgRange(highStart, highEnd) * 2.1;
+      const level = Math.max(b0, m0 * 0.9, h0 * 0.8);
+      agcLevel = Math.max(level, agcLevel * Math.pow(0.995, dt * 60));
+      const agcGain = params.agc ? Math.min(6, 0.62 / Math.max(0.02, agcLevel)) : 1;
+      const g = gain * agcGain;
+      audioState.gain = g;
+      rawBass = Math.min(1, b0 * g);
+      rawMid = Math.min(1, m0 * g);
+      rawHigh = Math.min(1, h0 * g);
       const nBars = audioState.spectrumBars.length;
       for (let i = 0; i < nBars; i++) {
         const frac = i / (nBars - 1);
         const hz = 45 * Math.pow(200, frac);
         const idx = Math.min(data.length - 1, Math.max(0, Math.round(hz / binHz)));
-        const val = Math.min(1, (data[idx] / 255) * gain);
+        const val = Math.min(1, (data[idx] / 255) * g);
         const prev = audioState.spectrumBars[i];
         audioState.spectrumBars[i] = val > prev ? prev + (val - prev) * 0.55 : prev + (val - prev) * 0.18;
       }
     } else {
+      agcLevel *= Math.pow(0.995, dt * 60);
+      audioState.gain = 1;
       const period = params.loop;
       const t = (((timeSec % period) + period) % period) / period;
       const tau = Math.PI * 2;
@@ -890,7 +903,9 @@
       ctx.shadowColor = deepShadow;
       ctx.shadowBlur = 10 * qg;
       ctx.fillText(`PHASE ${p.toFixed(2)} // ${deg}° // 60FPS`, 476, 109);
-      const modeText = audioState.isLiveAudio ? "LIVE AUDIO REACTIVE" : "15S IDLE BREATH";
+      const modeText = audioState.isLiveAudio
+        ? "LIVE AUDIO REACTIVE" + (params.agc ? ` // AGC x${audioState.gain.toFixed(1)}` : "")
+        : `${params.loop}S IDLE BREATH`;
       ctx.fillStyle = audioState.isLiveAudio ? cyn : gold;
       ctx.beginPath(); ctx.arc(484, 150, 6 + surge * 2, 0, Math.PI * 2); ctx.fill();
       ctx.font = `700 16px "JetBrains Mono", "Consolas", monospace`;
@@ -1247,6 +1262,7 @@
     bt(params.playing ? "⏸ 暂停" : "▶ 播放", "play", true);
     sl("volume", "音量", 0, 1, 0.01, pct);
     sl("sensitivity", "响应灵敏度", 0.25, 3, 0.05, (v) => "×" + v.toFixed(2));
+    tg("agc", "自动增益 AGC");
     g("律动 · MOTION");
     sl("intensity", "律动强度", 0, 2, 0.01, pct);
     sl("parallax", "鼠标视差", 0, 2, 0.01, pct);
@@ -1540,6 +1556,7 @@
       ["se", "loop", "循环周期", [[7.5, "7.5 秒"], [15, "15 秒"], [30, "30 秒"]]],
       ["g", "音频 · AUDIO"],
       ["sl", "volume", "音量", 0, 1, 0.01],
+      ["tg", "agc", "自动增益 AGC（小音量也律动）"],
       ["se", "audioSource", "音频源", [["demo", "月夜清音演示"], ["bgm", "内置BGM"], ["file", "自定义文件"], ["idle", "静音呼吸"]]]
     ];
     dockPanel.innerHTML = rows.map((r) => {
@@ -1637,7 +1654,7 @@
         if (!props) return;
         const get = (k) => (props[k] && props[k].value !== undefined ? props[k].value : undefined);
         const bools = {
-          showpanel: "showPanel", spectrum: "spectrum", wordmark: "wordmark", notes: "notes",
+          showpanel: "showPanel", spectrum: "spectrum", wordmark: "wordmark", notes: "notes", agc: "agc",
           hud: "hud", grid: "grid", astrolabe: "astrolabe", beams: "beams", watermark: "watermark"
         };
         for (const k in bools) {
@@ -1741,6 +1758,7 @@
     bgReady() { return bgReady; },
     setOffline(v) { offlineMode = !!v; },
     debugState() { return { bgSrc: bgImage.src, bgLoaded, manualTime, offlineMode, theme: params.theme, lastBgError }; },
+    debugAudio() { return { bass: audioState.bass, mid: audioState.mid, high: audioState.high, energy: audioState.energy, gain: audioState.gain, isLiveAudio: audioState.isLiveAudio }; },
     debugBlossoms(n) { return blossoms.slice(0, n || 12).map((b) => [ +b.nx.toFixed(5), +b.ny.toFixed(5), +b.rot.toFixed(3) ]); },
     setParam(k, v) { setParam(k, v); },
     getParams() { return Object.assign({}, params); },
