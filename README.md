@@ -139,7 +139,7 @@ BGM 采用渐进式进入：低通滤波逐渐打开 + 音量爬升（实测 RMS
 ## ✦ 目录结构
 
 ```
-neko-wallpaper/
+ai-chan-wallpaper/
 ├─ wallpaper/            # Wallpaper Engine 工程（可直接订阅 / 复制）
 │  ├─ project.json       # WE 工程描述 + 22 项用户属性
 │  ├─ index.html         # 舞台 + 控制台 + credits
