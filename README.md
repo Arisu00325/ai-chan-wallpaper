@@ -1,6 +1,6 @@
 # GEMINI // NEKO · 构成主义梦幻音频响应动态壁纸
 
-> PROJECT ARGON 风格 · 2560×1440 纯 Canvas 渲染 · 适配 **Wallpaper Engine** 与浏览器  
+> · 2560×1440 纯 Canvas 渲染 · 适配 **Wallpaper Engine** 与浏览器  
 > 爱好者二次创作 · **仅供个人学习与桌面美化 · 禁止商用**
 
 **在线试玩**：<https://arisu00325.github.io/ai-chan-wallpaper/wallpaper/>  
